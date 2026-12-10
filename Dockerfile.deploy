@@ -81,6 +81,7 @@ ENV NODE_ENV production
 COPY --chown=containeruser:containeruser deploying/.env .
 COPY --from=build /app/.next .next
 COPY --from=build /app/next.config.js .
+COPY --from=build /app/config ./config
 COPY --from=build /app/package.json .
 COPY --from=build /app/public public
 COPY --from=prod-deps /app/node_modules_prod ./node_modules
